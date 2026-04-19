@@ -1,0 +1,131 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    LCC WEBSITE - QUICK START GUIDE                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ SYSTEM STATUS: FULLY OPERATIONAL
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 START BACKEND SERVER
+
+  Option 1 (Easiest - Windows):
+  ├─ Double-click: START_BACKEND.bat
+  └─ Or: START_BACKEND.ps1
+
+  Option 2 (Command Line):
+  ├─ cd backend
+  └─ npm start
+
+  Option 3 (Development with auto-reload):
+  ├─ cd backend
+  └─ npm run dev
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 ACCESS POINTS
+
+  Backend API:
+  └─ http://localhost:5000/api
+
+  Health Check:
+  └─ http://localhost:5000/api/health
+
+  Admin Panel:
+  └─ http://localhost/admin/login.html
+
+  Frontend:
+  └─ http://localhost/home-page.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👤 DEFAULT ADMIN CREDENTIALS
+
+  Email:    admin@lcc.lk
+  Password: Admin@123
+
+  ⚠️  Change these in production!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️  CONFIGURATION
+
+  Backend Port:     5000
+  Database:         MongoDB (localhost:27017)
+  Environment:      development
+  JWT Secret:       Configured
+  File Upload:      Enabled (10MB max)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 REQUIREMENTS
+
+  ✅ Node.js (v18+)
+  ✅ npm (comes with Node.js)
+  ✅ MongoDB (local or Atlas)
+
+  Check versions:
+  ├─ node --version
+  ├─ npm --version
+  └─ mongod --version
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 COMMON COMMANDS
+
+  Install dependencies:
+  └─ npm install
+
+  Create admin user:
+  └─ npm run create-admin
+
+  Start production:
+  └─ npm start
+
+  Start development:
+  └─ npm run dev
+
+  Run tests:
+  └─ npm test
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 TROUBLESHOOTING
+
+  Port 5000 already in use?
+  └─ taskkill /F /IM node.exe
+
+  MongoDB not running?
+  └─ mongod (or start MongoDB service)
+
+  Module not found?
+  └─ npm install
+
+  API not responding?
+  └─ Check: http://localhost:5000/api/health
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+
+  Full Guide:
+  └─ COMPLETE_STARTUP_GUIDE.md
+
+  System Report:
+  └─ SYSTEM_VERIFICATION_REPORT.md
+
+  Project Overview:
+  └─ PROJECT_OVERVIEW.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ READY TO START!
+
+  1. Ensure MongoDB is running
+  2. Run: npm start (from backend folder)
+  3. Visit: http://localhost:5000/api/health
+  4. Access admin: http://localhost/admin/login.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Generated: April 18, 2026
+Status: ✅ OPERATIONAL

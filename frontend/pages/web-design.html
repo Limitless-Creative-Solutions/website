@@ -1,0 +1,1822 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Web Design & Development - LCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    
+    :root {
+      --accent: #3B82F6;
+      --glow: #2563EB;
+      --glass: rgba(0, 0, 0, 0.15);
+      --glass-border: rgba(59, 130, 246, 0.25);
+      --glass-blur: 20px;
+      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.37);
+      --shadow-neon: 0 0 20px rgba(59, 130, 246, 0.3);
+      --border-radius: 24px;
+    }
+    
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      color: #FFFFFF;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(59,130,246,0.08), transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(37,99,235,0.06), transparent 45%),
+        linear-gradient(135deg, #000000 0%, #0A0F2C 50%, #0F1E5A 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    
+    .logo-font { font-family: 'Space Grotesk', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(59,130,246,0.35), 0 0 30px rgba(37,99,235,0.2); }
+      50% { box-shadow: 0 0 20px rgba(59,130,246,0.65), 0 0 60px rgba(37,99,235,0.35); }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    nav { 
+      backdrop-filter: blur(var(--glass-blur)); 
+      background: var(--glass); 
+      border: 1px solid var(--glass-border); 
+      border-radius: var(--border-radius); 
+      box-shadow: var(--shadow-soft), var(--shadow-neon); 
+      margin: 1rem; 
+    }
+    
+    .nav-link { 
+      color: #FFFFFF; 
+      transition: all 0.4s; 
+      padding: 0.5rem 1rem; 
+      border-radius: 12px; 
+      position: relative;
+    }
+    
+    .nav-link:hover { 
+      color: var(--accent); 
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+    }
+    
+    .hero-bg { 
+      min-height: 100vh; 
+      display: flex; 
+      align-items: center; 
+      padding: 2rem;
+      background: 
+        radial-gradient(circle at 25% 25%, rgba(59,130,246,0.1), transparent 60%),
+        radial-gradient(circle at 75% 75%, rgba(37,99,235,0.08), transparent 55%);
+    }
+    
+    .glass-card { 
+      background: var(--glass); 
+      backdrop-filter: blur(var(--glass-blur)); 
+      border: 1px solid var(--glass-border); 
+      border-radius: var(--border-radius); 
+      padding: 2rem; 
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .glass-card:hover { 
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-soft), var(--shadow-neon), 0 20px 60px rgba(59,130,246,0.2);
+      border-color: rgba(59,130,246,0.4);
+    }
+    
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+    
+    button, .btn { 
+      background: linear-gradient(135deg, #3B82F6, #2563EB); 
+      color: white; 
+      padding: 0.75rem 2rem; 
+      border-radius: var(--border-radius); 
+      border: 1px solid var(--glass-border);
+      cursor: pointer; 
+      font-weight: 600; 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button:hover, .btn:hover { 
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59,130,246,0.3);
+      border-color: var(--accent);
+    }
+    
+    /* Comparison Section */
+    .comparison-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .comparison-card {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      transition: all 0.5s ease;
+    }
+    
+    .comparison-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(59,130,246,0.3);
+    }
+    
+    .comparison-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .comparison-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .comparison-label {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(59, 130, 246, 0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    /* Project Cards */
+    .project-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 80px rgba(59,130,246,0.3);
+      border-color: rgba(59,130,246,0.5);
+    }
+    
+    .project-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37,99,235,0.1));
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-image img {
+      transform: scale(1.15);
+    }
+    
+    .project-content {
+      padding: 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .tech-badge {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    /* Testimonial Slider */
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .testimonial-card {
+      min-width: 100%;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      padding: 3rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(var(--glass-blur));
+    }
+    
+    .stars {
+      color: #FFD700;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.25rem;
+    }
+    
+    .client-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--glow));
+      margin: 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    
+    /* Pricing Cards */
+    .pricing-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .pricing-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 40px rgba(59,130,246,0.3);
+      transform: scale(1.05);
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(59,130,246,0.2);
+    }
+    
+    .pricing-card.featured:hover {
+      transform: translateY(-8px) scale(1.07);
+      box-shadow: 0 30px 80px rgba(59,130,246,0.4);
+    }
+    
+    .price {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+      flex: 1;
+    }
+    
+    .feature-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(59,130,246,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .feature-list li:before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.25rem;
+    }
+    
+    /* WhatsApp Button */
+    /* Animated Particles */
+    .particles-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(59, 130, 246, 0.6);
+      border-radius: 50%;
+      animation: float-particle 20s infinite;
+    }
+    
+    @keyframes float-particle {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+      }
+    }
+    
+    /* Floating Shapes */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.3), rgba(37,99,235,0.1));
+      filter: blur(40px);
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+    
+    .shape-2 {
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+    
+    .shape-3 {
+      width: 200px;
+      height: 200px;
+      bottom: 10%;
+      left: 50%;
+      animation-delay: 4s;
+    }
+    
+    /* Premium Hero Enhancements */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+    }
+    
+    .hero-heading-card {
+      background: var(--glass);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      padding: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: slideInUp 0.8s ease-out;
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-heading-card h1 {
+      animation: fadeInScale 1s ease-out 0.2s both;
+    }
+    
+    .hero-heading-card p {
+      animation: fadeInScale 1s ease-out 0.4s both;
+    }
+    
+    .cta-buttons {
+      animation: fadeInScale 1s ease-out 0.6s both;
+    }
+    
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .cta-btn {
+      animation: slideInUp 0.8s ease-out;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .cta-btn:nth-child(1) { animation-delay: 0.7s; }
+    .cta-btn:nth-child(2) { animation-delay: 0.8s; }
+    .cta-btn:nth-child(3) { animation-delay: 0.9s; }
+    .cta-btn:nth-child(4) { animation-delay: 1s; }
+    
+    /* Live Demo Section */
+    .demo-frame {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(59,130,246,0.2);
+      transition: all 0.5s ease;
+    }
+    
+    .demo-frame:hover {
+      transform: scale(1.02);
+      box-shadow: 0 40px 100px rgba(59,130,246,0.35);
+      border-color: rgba(59,130,246,0.5);
+    }
+    
+    .browser-bar {
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(37,99,235,0.05));
+      border-bottom: 1px solid rgba(59,130,246,0.2);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .browser-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(59,130,246,0.4);
+    }
+    
+    .browser-dot:nth-child(1) { background: #FF5F56; }
+    .browser-dot:nth-child(2) { background: #FFBD2E; }
+    .browser-dot:nth-child(3) { background: #27C93F; }
+    
+    .browser-url {
+      flex: 1;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      margin-left: 1rem;
+    }
+    
+    .demo-content {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(37,99,235,0.03));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .demo-skeleton {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(59,130,246,0.1), rgba(59,130,246,0.05), rgba(59,130,246,0.1));
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    .demo-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: white;
+    }
+    
+    .fullscreen-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(59,130,246,0.9);
+      border: 1px solid rgba(59,130,246,0.5);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    
+    .fullscreen-btn:hover {
+      background: rgba(59,130,246,1);
+      transform: scale(1.1);
+    }
+    
+    /* Before/After Slider */
+    .comparison-slider {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 60px rgba(59,130,246,0.2);
+    }
+    
+    .comparison-slider-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+    }
+    
+    .comparison-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .comparison-img.after {
+      clip-path: inset(0 50% 0 0);
+      transition: clip-path 0.1s ease-out;
+    }
+    
+    .comparison-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.8), transparent);
+      cursor: ew-resize;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+    
+    .comparison-handle::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(59,130,246,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(59,130,246,0.6);
+    }
+    
+    .comparison-label-before,
+    .comparison-label-after {
+      position: absolute;
+      top: 1.5rem;
+      background: rgba(59,130,246,0.9);
+      padding: 0.75rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      backdrop-filter: blur(10px);
+      z-index: 4;
+    }
+    
+    .comparison-label-before {
+      left: 1.5rem;
+    }
+    
+    .comparison-label-after {
+      right: 1.5rem;
+    }
+    
+    /* Stats Counter */
+    .stat-counter {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: white/70;
+      margin-top: 0.5rem;
+    }
+    
+    /* Trust Badges */
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: var(--accent);
+    }
+    
+    /* Pricing 3D Effect */
+    .pricing-container {
+      perspective: 1000px;
+    }
+    
+    .pricing-card {
+      transform-style: preserve-3d;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-8px) rotateX(5deg) scale(1.02);
+    }
+    
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 40px rgba(59,130,246,0.4), inset 0 0 20px rgba(59,130,246,0.1);
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--glow));
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    /* WhatsApp Button Enhanced */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #25D366, #20BA5A);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: white;
+      cursor: pointer;
+      z-index: 100;
+      animation: pulse-glow 2s ease-in-out infinite;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+      }
+    }
+    
+    .whatsapp-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 20px 50px rgba(37, 211, 102, 0.8);
+    }
+    
+    .whatsapp-tooltip {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .whatsapp-btn:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+    
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, rgba(59,130,246,1), rgba(37,99,235,0.4));
+      z-index: 50;
+      box-shadow: 0 0 20px rgba(37,99,235,0.75);
+      transition: width 0.1s linear;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      h1 {
+        font-size: 4rem !important;
+      }
+      h2 {
+        font-size: 2.5rem !important;
+      }
+      p {
+        font-size: 1rem !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .comparison-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+      
+      .pricing-card.featured:hover {
+        transform: translateY(-8px) scale(1.02);
+      }
+      
+      h1 {
+        font-size: 2.8rem !important;
+        line-height: 1.2 !important;
+      }
+      
+      h2 {
+        font-size: 2rem !important;
+      }
+
+      h3 {
+        font-size: 1.5rem !important;
+      }
+
+      p {
+        font-size: 0.95rem !important;
+      }
+
+      button, .btn {
+        padding: 0.6rem 1.5rem !important;
+        font-size: 0.9rem !important;
+      }
+      
+      .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 1.5rem;
+        right: 1.5rem;
+      }
+
+      .hero-heading-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .cta-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: -1px !important;
+      }
+      
+      h2 {
+        font-size: 1.5rem !important;
+      }
+
+      h3 {
+        font-size: 1.25rem !important;
+      }
+
+      h4 {
+        font-size: 1rem !important;
+      }
+
+      p {
+        font-size: 0.875rem !important;
+        line-height: 1.5 !important;
+      }
+
+      button, .btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+      }
+
+      .hero-heading-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .cta-btn {
+        width: 100%;
+        padding: 0.5rem 1rem !important;
+      }
+
+      .browser-bar {
+        padding: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .browser-url {
+        font-size: 0.75rem !important;
+        padding: 0.4rem 0.75rem !important;
+      }
+
+      .project-card {
+        margin-bottom: 1rem;
+      }
+
+      .project-image {
+        height: 200px;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .pricing-card {
+        padding: 1.5rem;
+      }
+
+      .price {
+        font-size: 2rem !important;
+      }
+
+      .whatsapp-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.25rem;
+        bottom: 1rem;
+        right: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.75rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.5px !important;
+      }
+      
+      h2 {
+        font-size: 1.25rem !important;
+      }
+
+      h3 {
+        font-size: 1.1rem !important;
+      }
+
+      h4 {
+        font-size: 0.95rem !important;
+      }
+
+      p {
+        font-size: 0.8rem !important;
+        line-height: 1.4 !important;
+      }
+
+      button, .btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+      }
+
+      .hero-heading-card {
+        padding: 1.25rem 0.75rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .cta-btn {
+        width: 100%;
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+      }
+
+      .browser-bar {
+        padding: 0.5rem;
+      }
+
+      .browser-url {
+        font-size: 0.65rem !important;
+        padding: 0.3rem 0.5rem !important;
+        margin-left: 0.5rem;
+      }
+
+      .browser-dot {
+        width: 10px;
+        height: 10px;
+      }
+
+      .project-card {
+        margin-bottom: 0.75rem;
+      }
+
+      .project-image {
+        height: 150px;
+      }
+
+      .project-content {
+        padding: 1rem;
+      }
+
+      .tech-stack {
+        gap: 0.25rem;
+      }
+
+      .tech-badge {
+        padding: 0.2rem 0.5rem !important;
+        font-size: 0.65rem !important;
+      }
+
+      .pricing-card {
+        padding: 1.25rem;
+      }
+
+      .price {
+        font-size: 1.75rem !important;
+      }
+
+      .feature-list li {
+        padding: 0.5rem 0 !important;
+        font-size: 0.75rem !important;
+      }
+
+      .whatsapp-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 0.75rem;
+        right: 0.75rem;
+      }
+
+      .comparison-slider {
+        max-width: 100%;
+      }
+
+      .comparison-label-before,
+      .comparison-label-after {
+        font-size: 0.75rem !important;
+        padding: 0.5rem 1rem !important;
+        top: 1rem !important;
+      }
+
+      .testimonial-card {
+        padding: 1.5rem 1rem !important;
+      }
+
+      .stars {
+        font-size: 1rem !important;
+      }
+
+      .client-avatar {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 1.5rem !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 1.5rem !important;
+      }
+      h2 {
+        font-size: 1.1rem !important;
+      }
+      h3 {
+        font-size: 1rem !important;
+      }
+      p {
+        font-size: 0.75rem !important;
+      }
+      button, .btn {
+        padding: 0.35rem 0.6rem !important;
+        font-size: 0.7rem !important;
+      }
+      .price {
+        font-size: 1.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"></div>
+
+<nav class="fixed top-0 w-full backdrop-blur-lg border-b border-white/10 z-50">
+  <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+    <a href="../../home-page.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center">
+        <span class="text-2xl font-bold text-[#05070D] logo-font">LC</span>
+      </div>
+      <span class="text-2xl font-bold logo-font">Limitless Creative</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+      <a href="../../home-page.html" class="nav-link">HOME</a>
+      <a href="./software.html" class="nav-link">SOFTWARE</a>
+      <a href="./web-design.html" class="nav-link">WEB DESIGN</a>
+      <a href="./mobile.html" class="nav-link">MOBILE</a>
+      <a href="./DigitalMarketingpage.html" class="nav-link">MARKETING</a>
+    </div>
+    <a href="../../admin/login.html" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2.5 rounded-3xl text-sm font-medium">
+      <i class="fas fa-lock"></i> Admin
+    </a>
+  </div>
+</nav>
+
+<section class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+  <!-- Animated Particles -->
+  <div class="particles-container" id="particlesContainer"></div>
+  
+  <!-- Floating Shapes -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+  
+  <!-- Hero Content -->
+  <div class="hero-content max-w-7xl mx-auto px-8 text-center w-full">
+    <div class="hero-heading-card">
+      <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold logo-font leading-none tracking-[-3px] mb-8">
+        WEB DESIGN &<br>DEVELOPMENT<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-[#2563EB]">EXCELLENCE</span>
+      </h1>
+      <p class="text-2xl text-white/80 max-w-2xl mx-auto mb-12">
+        Lightning-fast websites, e-commerce stores, and immersive web experiences
+      </p>
+      <div class="cta-buttons flex flex-wrap justify-center gap-4 md:gap-6">
+        <button onclick="document.getElementById('demoSection').scrollIntoView({behavior: 'smooth'})" class="cta-btn px-8 md:px-12 py-4 md:py-6 rounded-3xl text-lg md:text-xl font-semibold flex items-center gap-4 hover:scale-110 transition">
+          <i class="fas fa-play"></i> View Live Demo
+        </button>
+        <button onclick="document.getElementById('portfolioSection').scrollIntoView({behavior: 'smooth'})" class="cta-btn bg-transparent border-2 border-white/40 px-8 md:px-10 py-4 md:py-6 text-lg md:text-xl font-medium flex items-center gap-4 transition hover:border-white/80">
+          <i class="fas fa-folder"></i> See Projects
+        </button>
+        <button onclick="document.getElementById('pricingSection').scrollIntoView({behavior: 'smooth'})" class="cta-btn px-8 md:px-12 py-4 md:py-6 rounded-3xl text-lg md:text-xl font-semibold flex items-center gap-4 hover:scale-110 transition">
+          <i class="fas fa-tag"></i> View Pricing
+        </button>
+        <button onclick="window.open('https://wa.me/94753472687', '_blank')" class="cta-btn bg-gradient-to-r from-[#25D366] to-[#20BA5A] px-8 md:px-12 py-4 md:py-6 rounded-3xl text-lg md:text-xl font-semibold flex items-center gap-4 hover:scale-110 transition">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: LIVE DEMO EXPERIENCE -->
+<section id="demoSection" class="py-32 bg-transparent relative">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-5xl font-bold logo-font mb-6">Experience Our Live Websites</h2>
+      <p class="text-xl text-white/70 max-w-2xl mx-auto">See our premium web designs in action with interactive live previews</p>
+    </div>
+    
+    <div class="demo-frame" data-aos="zoom-in">
+      <div class="browser-bar">
+        <div class="browser-dot"></div>
+        <div class="browser-dot"></div>
+        <div class="browser-dot"></div>
+        <div class="browser-url">https://limitlesscreative.club</div>
+      </div>
+      <div class="demo-content">
+        <div class="demo-skeleton" id="demoSkeleton"></div>
+        <iframe id="demoIframe" class="demo-iframe" style="display:none;" src="https://limitlesscreative.club" loading="lazy"></iframe>
+      </div>
+      <button class="fullscreen-btn" onclick="document.getElementById('demoIframe').requestFullscreen()">
+        <i class="fas fa-expand"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: BEFORE/AFTER TRANSFORMATION -->
+<section class="py-32 bg-transparent relative">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-5xl font-bold logo-font mb-6">Before & After Transformation</h2>
+      <p class="text-xl text-white/70 max-w-2xl mx-auto">See the dramatic transformation of our client websites</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Comparison 1 -->
+      <div data-aos="fade-right">
+        <div class="comparison-slider">
+          <div class="comparison-slider-wrapper">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect fill='%23333' width='800' height='450'/%3E%3Ctext x='50%' y='50%' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3EOld Design%3C/text%3E%3C/svg%3E" alt="Before" class="comparison-img before">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'%3E%3Cstop offset='0%' style='stop-color:%233B82F6;stop-opacity:1' /%3E%3Cstop offset='100%' style='stop-color:%232563EB;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad)' width='800' height='450'/%3E%3Ctext x='50%' y='50%' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'%3EModern Design%3C/text%3E%3C/svg%3E" alt="After" class="comparison-img after">
+            <div class="comparison-handle" id="comparisonHandle1"></div>
+            <div class="comparison-label-before">Before</div>
+            <div class="comparison-label-after">After</div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <h3 class="text-2xl font-bold mb-2">E-Commerce Store Redesign</h3>
+          <p class="text-white/70">Increased conversion rate by 45% with modern UI/UX design</p>
+        </div>
+      </div>
+      
+      <!-- Comparison 2 -->
+      <div data-aos="fade-left">
+        <div class="comparison-slider">
+          <div class="comparison-slider-wrapper">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect fill='%23444' width='800' height='450'/%3E%3Ctext x='50%' y='50%' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3EOld Design%3C/text%3E%3C/svg%3E" alt="Before" class="comparison-img before">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%' y1='0%' x2='100%' y2='100%'%3E%3Cstop offset='0%' style='stop-color:%233B82F6;stop-opacity:1' /%3E%3Cstop offset='100%' style='stop-color:%232563EB;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23grad2)' width='800' height='450'/%3E%3Ctext x='50%' y='50%' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'%3EModern Design%3C/text%3E%3C/svg%3E" alt="After" class="comparison-img after">
+            <div class="comparison-handle" id="comparisonHandle2"></div>
+            <div class="comparison-label-before">Before</div>
+            <div class="comparison-label-after">After</div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <h3 class="text-2xl font-bold mb-2">Corporate Website Redesign</h3>
+          <p class="text-white/70">Enhanced brand presence with premium glassmorphism design</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMPLETED PROJECTS PORTFOLIO -->
+<section id="portfolioSection" class="py-32 bg-transparent relative">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-5xl font-bold logo-font mb-6">Completed Projects Portfolio</h2>
+      <p class="text-xl text-white/70 max-w-2xl mx-auto">Showcase of our premium web design and development work</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Project 1 -->
+      <div class="project-card" data-aos="fade-up">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj1)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">E-Commerce Store</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">E-Commerce Store</h3>
+          <p class="text-white/70 text-sm mb-3">Fashion retail platform with advanced filtering and checkout</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 45% increase in conversions</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">MongoDB</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#6D28D9;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj2)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Corporate Website</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">Corporate Business Website</h3>
+          <p class="text-white/70 text-sm mb-3">Professional B2B platform with service showcase</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 60% more lead inquiries</p>
+          <div class="tech-stack">
+            <span class="tech-badge">Next.js</span>
+            <span class="tech-badge">Tailwind</span>
+            <span class="tech-badge">Vercel</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 3 -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#EC4899;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#BE185D;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj3)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Portfolio Website</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">Portfolio Website</h3>
+          <p class="text-white/70 text-sm mb-3">Creative portfolio with stunning animations</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 3x more client inquiries</p>
+          <div class="tech-stack">
+            <span class="tech-badge">Vue.js</span>
+            <span class="tech-badge">GSAP</span>
+            <span class="tech-badge">Netlify</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 4 -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj4)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Restaurant Booking</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">Restaurant Booking Site</h3>
+          <p class="text-white/70 text-sm mb-3">Online reservation system with real-time availability</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 80% booking increase</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Firebase</span>
+            <span class="tech-badge">Stripe</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 5 -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj5)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Real Estate Platform</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">Real Estate Platform</h3>
+          <p class="text-white/70 text-sm mb-3">Property listing with advanced search and filters</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 2x property inquiries</p>
+          <div class="tech-stack">
+            <span class="tech-badge">Next.js</span>
+            <span class="tech-badge">PostgreSQL</span>
+            <span class="tech-badge">AWS</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 6 -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="project-image">
+          <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="proj6" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#0891B2;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect fill="url(#proj6)" width="400" height="250"/>
+            <text x="200" y="125" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">SaaS Dashboard</text>
+          </svg>
+        </div>
+        <div class="project-content">
+          <h3 class="text-xl font-bold mb-2">SaaS Dashboard</h3>
+          <p class="text-white/70 text-sm mb-3">Analytics platform with real-time data visualization</p>
+          <p class="text-sm text-white/60 mb-4"><strong>Impact:</strong> 50% user retention</p>
+          <div class="tech-stack">
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Chart.js</span>
+            <span class="tech-badge">Node.js</span>
+          </div>
+          <div class="flex gap-3 mt-6">
+            <button onclick="window.open('#')" class="flex-1 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition">
+              <i class="fas fa-link"></i> Live Link
+            </button>
+            <button onclick="alert('Case study coming soon')" class="flex-1 bg-transparent border border-white/30 px-4 py-2 rounded-lg text-sm font-semibold hover:border-white/60 transition">
+              <i class="fas fa-file"></i> Case Study
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CLIENT REVIEWS & SOCIAL PROOF -->
+<section class="py-32 bg-transparent relative">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-5xl font-bold logo-font mb-6">Client Reviews & Social Proof</h2>
+      <p class="text-xl text-white/70 max-w-2xl mx-auto">What our satisfied clients say about our work</p>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="grid md:grid-cols-3 gap-8 mb-20">
+      <div class="glass-card text-center" data-aos="fade-up">
+        <div class="stat-counter" id="stat1">0</div>
+        <div class="stat-label">Completed Projects</div>
+      </div>
+      <div class="glass-card text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-counter" id="stat2">0</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="glass-card text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-counter" id="stat3">0</div>
+        <div class="stat-label">% Satisfaction Rate</div>
+      </div>
+    </div>
+    
+    <!-- Trust Badges -->
+    <div class="flex flex-wrap justify-center gap-4 mb-16">
+      <div class="trust-badge">
+        <i class="fas fa-check-circle"></i> Verified Client
+      </div>
+      <div class="trust-badge">
+        <i class="fas fa-clock"></i> Delivered On Time
+      </div>
+      <div class="trust-badge">
+        <i class="fas fa-star"></i> Premium Quality
+      </div>
+    </div>
+    
+    <!-- Testimonials Carousel -->
+    <div class="testimonial-slider" data-aos="fade-up">
+      <div class="testimonial-track" id="testimonialTrack">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="text-lg mb-6 italic">"LCC transformed our online presence completely. The website is stunning and our sales increased by 45% within the first month!"</p>
+          <div class="client-avatar">👨‍💼</div>
+          <h4 class="font-bold text-lg">Rajesh Kumar</h4>
+          <p class="text-white/60 text-sm">E-Commerce Store Owner</p>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="text-lg mb-6 italic">"Professional, creative, and delivered on time. The team understood our vision perfectly and executed it flawlessly."</p>
+          <div class="client-avatar">👩‍💼</div>
+          <h4 class="font-bold text-lg">Priya Sharma</h4>
+          <p class="text-white/60 text-sm">Corporate Manager</p>
+        </div>
+        
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="text-lg mb-6 italic">"The website is not just beautiful, it's incredibly fast and user-friendly. Our customers love it!"</p>
+          <div class="client-avatar">👨‍🍳</div>
+          <h4 class="font-bold text-lg">Arun Patel</h4>
+          <p class="text-white/60 text-sm">Restaurant Owner</p>
+        </div>
+        
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="text-lg mb-6 italic">"Best investment we made for our business. The ROI has been incredible. Highly recommended!"</p>
+          <div class="client-avatar">👩‍🏫</div>
+          <h4 class="font-bold text-lg">Neha Gupta</h4>
+          <p class="text-white/60 text-sm">Education Platform Founder</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: POWERFUL PRICING TABLE -->
+<section id="pricingSection" class="py-32 bg-transparent relative">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-5xl font-bold logo-font mb-6">Powerful Pricing Plans</h2>
+      <p class="text-xl text-white/70 max-w-2xl mx-auto">Choose the perfect plan for your web design needs</p>
+    </div>
+    
+    <div class="pricing-container grid md:grid-cols-3 gap-8">
+      <!-- Basic Plan -->
+      <div class="pricing-card" data-aos="fade-up">
+        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+        <p class="text-white/60 mb-6">Perfect for startups</p>
+        <div class="price">LKR 15,000</div>
+        <p class="text-white/60 text-sm mb-6">One-time payment</p>
+        <ul class="feature-list">
+          <li>5 Pages Website</li>
+          <li>Mobile Responsive</li>
+          <li>Basic SEO</li>
+          <li>Contact Form</li>
+          <li>2 Revisions</li>
+          <li>7 Days Delivery</li>
+        </ul>
+        <button onclick="window.open('https://wa.me/94753472687?text=I%20am%20interested%20in%20Basic%20plan', '_blank')" class="w-full py-3 rounded-lg font-semibold hover:scale-105 transition">
+          Get Started
+        </button>
+      </div>
+      
+      <!-- Professional Plan (Featured) -->
+      <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="100">
+        <div class="popular-badge">MOST POPULAR</div>
+        <h3 class="text-2xl font-bold mb-2">Professional</h3>
+        <p class="text-white/60 mb-6">Best for growing businesses</p>
+        <div class="price">LKR 30,000</div>
+        <p class="text-white/60 text-sm mb-6">One-time payment</p>
+        <ul class="feature-list">
+          <li>15 Pages Website</li>
+          <li>Mobile Responsive</li>
+          <li>Advanced SEO</li>
+          <li>Contact Forms</li>
+          <li>5 Revisions</li>
+          <li>14 Days Delivery</li>
+          <li>Blog Section</li>
+          <li>Analytics Setup</li>
+        </ul>
+        <button onclick="window.open('https://wa.me/94753472687?text=I%20am%20interested%20in%20Professional%20plan', '_blank')" class="w-full py-3 rounded-lg font-semibold hover:scale-105 transition">
+          Get Started
+        </button>
+      </div>
+      
+      <!-- Enterprise Plan -->
+      <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+        <p class="text-white/60 mb-6">For large-scale projects</p>
+        <div class="price">LKR 50,000+</div>
+        <p class="text-white/60 text-sm mb-6">Custom pricing</p>
+        <ul class="feature-list">
+          <li>Unlimited Pages</li>
+          <li>Mobile Responsive</li>
+          <li>Premium SEO</li>
+          <li>E-Commerce Ready</li>
+          <li>Unlimited Revisions</li>
+          <li>30 Days Delivery</li>
+          <li>Admin Dashboard</li>
+          <li>24/7 Support</li>
+        </ul>
+        <button onclick="window.open('https://wa.me/94753472687?text=I%20am%20interested%20in%20Enterprise%20plan', '_blank')" class="w-full py-3 rounded-lg font-semibold hover:scale-105 transition">
+          Contact Us
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="glass-card">
+        <i class="fas fa-globe text-4xl text-[#3B82F6] mb-4"></i>
+        <h3 class="text-2xl font-semibold mb-3">Responsive Design</h3>
+        <p class="text-white/70">Beautiful websites that work perfectly on all devices.</p>
+      </div>
+      <div class="glass-card">
+        <i class="fas fa-shopping-cart text-4xl text-[#3B82F6] mb-4"></i>
+        <h3 class="text-2xl font-semibold mb-3">E-Commerce</h3>
+        <p class="text-white/70">Powerful online stores with secure payment processing.</p>
+      </div>
+      <div class="glass-card">
+        <i class="fas fa-rocket text-4xl text-[#3B82F6] mb-4"></i>
+        <h3 class="text-2xl font-semibold mb-3">Performance</h3>
+        <p class="text-white/70">Lightning-fast websites optimized for speed and SEO.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black/50 backdrop-blur-sm py-16 border-t border-white/10 mt-16">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="grid md:grid-cols-4 gap-10">
+      <div>
+        <h3 class="font-bold mb-4">Limitless Creative Club</h3>
+        <p class="text-white/50 text-sm">Creative without limits. Made with ❤️ in Colombo, Sri Lanka.</p>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Services</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="./software.html" class="hover:text-[#3B82F6]">Software</a></li>
+          <li><a href="./web-design.html" class="hover:text-[#3B82F6]">Web Design</a></li>
+          <li><a href="./mobile.html" class="hover:text-[#3B82F6]">Mobile</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Company</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../../home-page.html" class="hover:text-[#3B82F6]">Home</a></li>
+          <li><a href="../../admin/login.html" class="hover:text-[#3B82F6]">Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Contact</p>
+        <p class="text-sm">lcc.official.club@gmail.com</p>
+        <p class="text-sm">+94 75 347 2687</p>
+      </div>
+    </div>
+    <div class="mt-12 text-xs text-white/30 border-t border-white/10 pt-8">
+      © 2026 Limitless Creative Solutions. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="../js/lcc-utils.js"></script>
+
+<script>
+  // Initialize AOS (Animate On Scroll)
+  AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+  });
+
+  // Animated Particles
+  function createParticles() {
+    const container = document.getElementById('particlesContainer');
+    if (!container) return;
+    
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 20 + 's';
+      particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+      container.appendChild(particle);
+    }
+  }
+  createParticles();
+
+  // Demo Section - Load iframe after skeleton
+  function loadDemoIframe() {
+    const skeleton = document.getElementById('demoSkeleton');
+    const iframe = document.getElementById('demoIframe');
+    
+    if (skeleton && iframe) {
+      setTimeout(() => {
+        skeleton.style.display = 'none';
+        iframe.style.display = 'block';
+      }, 2000);
+    }
+  }
+  
+  window.addEventListener('load', loadDemoIframe);
+
+  // Before/After Slider
+  function initComparisonSlider(handleId, wrapperId) {
+    const handle = document.getElementById(handleId);
+    const wrapper = handle?.closest('.comparison-slider-wrapper');
+    const afterImg = wrapper?.querySelector('.comparison-img.after');
+    
+    if (!handle || !wrapper || !afterImg) return;
+    
+    let isActive = false;
+    
+    const updateSlider = (e) => {
+      if (!isActive) return;
+      
+      const rect = wrapper.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      
+      if (e.touches) {
+        x = e.touches[0].clientX - rect.left;
+      }
+      
+      x = Math.max(0, Math.min(x, rect.width));
+      const percentage = (x / rect.width) * 100;
+      
+      afterImg.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+      handle.style.left = percentage + '%';
+    };
+    
+    handle.addEventListener('mousedown', () => { isActive = true; });
+    handle.addEventListener('touchstart', () => { isActive = true; });
+    document.addEventListener('mouseup', () => { isActive = false; });
+    document.addEventListener('touchend', () => { isActive = false; });
+    document.addEventListener('mousemove', updateSlider);
+    document.addEventListener('touchmove', updateSlider);
+  }
+  
+  initComparisonSlider('comparisonHandle1', 'slider1');
+  initComparisonSlider('comparisonHandle2', 'slider2');
+
+  // Testimonials Auto-Slider
+  function initTestimonialSlider() {
+    const track = document.getElementById('testimonialTrack');
+    if (!track) return;
+    
+    let currentIndex = 0;
+    const cards = track.querySelectorAll('.testimonial-card');
+    const totalCards = cards.length;
+    
+    const slideTestimonial = () => {
+      currentIndex = (currentIndex + 1) % totalCards;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    };
+    
+    setInterval(slideTestimonial, 5000);
+  }
+  initTestimonialSlider();
+
+  // Stats Counter Animation
+  function animateCounter(elementId, targetValue, duration = 2000) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+    
+    let currentValue = 0;
+    const increment = targetValue / (duration / 16);
+    
+    const counter = setInterval(() => {
+      currentValue += increment;
+      if (currentValue >= targetValue) {
+        currentValue = targetValue;
+        clearInterval(counter);
+      }
+      element.textContent = Math.floor(currentValue);
+    }, 16);
+  }
+  
+  // Trigger stats animation when section is visible
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = 'true';
+        animateCounter('stat1', 50);
+        animateCounter('stat2', 100);
+        animateCounter('stat3', 99);
+      }
+    });
+  });
+  
+  const statsSection = document.querySelector('.stat-counter')?.closest('section');
+  if (statsSection) observer.observe(statsSection);
+
+  // WhatsApp Button
+  const whatsappBtn = document.querySelector('.whatsapp-btn');
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', () => {
+      window.open('https://wa.me/94753472687', '_blank');
+    });
+  }
+
+  // Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+      progressBar.style.width = scrollPercent + '%';
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

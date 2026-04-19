@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LCC Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0a2e 0%, #1a1a3e 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .logo-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 280px;
+      background: rgba(10, 10, 46, 0.95);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2rem 1rem;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .main-content {
+      margin-left: 280px;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: rgba(59, 130, 246, 0.2);
+      color: #3B82F6;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(59, 130, 246, 0.1);
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: rgba(10, 10, 46, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #3B82F6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: rgba(34, 197, 94, 0.2);
+      color: #22C55E;
+    }
+
+    .badge-warning {
+      background: rgba(251, 191, 36, 0.2);
+      color: #FBB F24;
+    }
+
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #EF4444;
+    }
+
+    .badge-info {
+      background: rgba(59, 130, 246, 0.2);
+      color: #3B82F6;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="text-center mb-8">
+      <div class="w-16 h-16 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <span class="text-3xl font-bold logo-font">LC</span>
+      </div>
+      <h2 class="text-xl font-bold logo-font">LCC Admin</h2>
+      <p class="text-sm text-gray-400" id="userEmail">admin@lcc.lk</p>
+    </div>
+
+    <nav>
+      <div class="nav-item active" onclick="showSection('dashboard')">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showSection('services')">
+        <i class="fas fa-briefcase"></i>
+        <span>Services</span>
+      </div>
+      <div class="nav-item" onclick="showSection('projects')">
+        <i class="fas fa-folder"></i>
+        <span>Projects</span>
+      </div>
+      <div class="nav-item" onclick="showSection('templates')">
+        <i class="fas fa-file-code"></i>
+        <span>Templates</span>
+      </div>
+      <div class="nav-item" onclick="showSection('reviews')">
+        <i class="fas fa-star"></i>
+        <span>Reviews</span>
+      </div>
+      <div class="nav-item" onclick="showSection('offers')">
+        <i class="fas fa-tag"></i>
+        <span>Offers</span>
+      </div>
+      <div class="nav-item" onclick="showSection('contacts')">
+        <i class="fas fa-envelope"></i>
+        <span>Messages</span>
+      </div>
+      <div class="nav-item" onclick="showSection('visitors')">
+        <i class="fas fa-chart-line"></i>
+        <span>Analytics</span>
+      </div>
+      <div class="nav-item" onclick="showSection('settings')">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </div>
+      <div class="nav-item" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden mb-4 btn-secondary" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i> Menu
+    </button>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="section">
+      <h1 class="text-4xl font-bold logo-font mb-8">Dashboard</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-users text-3xl text-blue-400"></i>
+            <span class="text-2xl font-bold" id="stat-visitors">0</span>
+          </div>
+          <p class="text-gray-400">Total Visitors</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-folder text-3xl text-green-400"></i>
+            <span class="text-2xl font-bold" id="stat-projects">0</span>
+          </div>
+          <p class="text-gray-400">Projects</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-envelope text-3xl text-yellow-400"></i>
+            <span class="text-2xl font-bold" id="stat-messages">0</span>
+          </div>
+          <p class="text-gray-400">New Messages</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-4">
+            <i class="fas fa-star text-3xl text-purple-400"></i>
+            <span class="text-2xl font-bold" id="stat-reviews">0</span>
+          </div>
+          <p class="text-gray-400">Reviews</p>
+        </div>
+      </div>
+
+      <div class="glass p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-4">Recent Activity</h2>
+        <div id="recent-activity">
+          <p class="text-gray-400">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="services-section" class="section hidden">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold logo-font">Services</h1>
+        <button class="btn-primary" onclick="openServiceModal()">
+          <i class="fas fa-plus"></i> Add Service
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Icon</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Visible</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="services-table">
+            <tr>
+              <td colspan="5" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div id="projects-section" class="section hidden">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold logo-font">Projects</h1>
+        <button class="btn-primary" onclick="openProjectModal()">
+          <i class="fas fa-plus"></i> Add Project
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Client</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projects-table">
+            <tr>
+              <td colspan="5" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Templates Section -->
+    <div id="templates-section" class="section hidden">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold logo-font">Templates</h1>
+        <button class="btn-primary" onclick="openTemplateModal()">
+          <i class="fas fa-plus"></i> Add Template
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Downloads</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="templates-table">
+            <tr>
+              <td colspan="5" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div id="reviews-section" class="section hidden">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold logo-font">Reviews</h1>
+        <button class="btn-primary" onclick="openReviewModal()">
+          <i class="fas fa-plus"></i> Add Review
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Rating</th>
+              <th>Review</th>
+              <th>Visible</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reviews-table">
+            <tr>
+              <td colspan="5" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Offers Section -->
+    <div id="offers-section" class="section hidden">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold logo-font">Offers</h1>
+        <button class="btn-primary" onclick="openOfferModal()">
+          <i class="fas fa-plus"></i> Add Offer
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Discount</th>
+              <th>Valid Until</th>
+              <th>Active</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="offers-table">
+            <tr>
+              <td colspan="5" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contacts Section -->
+    <div id="contacts-section" class="section hidden">
+      <h1 class="text-4xl font-bold logo-font mb-8">Messages</h1>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contacts-table">
+            <tr>
+              <td colspan="6" class="text-center text-gray-400">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Visitors Section -->
+    <div id="visitors-section" class="section hidden">
+      <h1 class="text-4xl font-bold logo-font mb-8">Analytics</h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="stat-card">
+          <h3 class="text-lg font-semibold mb-2">24 Hours</h3>
+          <p class="text-3xl font-bold text-blue-400" id="visitors-24h">0</p>
+        </div>
+        <div class="stat-card">
+          <h3 class="text-lg font-semibold mb-2">7 Days</h3>
+          <p class="text-3xl font-bold text-green-400" id="visitors-7d">0</p>
+        </div>
+        <div class="stat-card">
+          <h3 class="text-lg font-semibold mb-2">30 Days</h3>
+          <p class="text-3xl font-bold text-purple-400" id="visitors-30d">0</p>
+        </div>
+      </div>
+
+      <div class="glass p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-4">Top Pages</h2>
+        <div id="top-pages">
+          <p class="text-gray-400">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings-section" class="section hidden">
+      <h1 class="text-4xl font-bold logo-font mb-8">Settings</h1>
+
+      <div class="glass p-6 rounded-2xl mb-6">
+        <h2 class="text-2xl font-bold mb-4">Theme Settings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label>Primary Color</label>
+            <input type="color" id="primary-color" value="#3B82F6">
+          </div>
+          <div>
+            <label>Secondary Color</label>
+            <input type="color" id="secondary-color" value="#2563EB">
+          </div>
+        </div>
+        <button class="btn-primary mt-4" onclick="saveThemeSettings()">Save Theme</button>
+      </div>
+
+      <div class="glass p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-4">Homepage Settings</h2>
+        <div>
+          <label>Hero Title</label>
+          <input type="text" id="hero-title" placeholder="CREATIVE SOLUTIONS. NO LIMITS.">
+        </div>
+        <div>
+          <label>Hero Subtitle</label>
+          <textarea id="hero-subtitle" rows="3" placeholder="It Imparts Positive Feelings About The Brand"></textarea>
+        </div>
+        <button class="btn-primary" onclick="saveHomepageSettings()">Save Homepage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals will be added via JavaScript -->
+  <div id="modal-container"></div>
+
+  <script src="./js/admin.js"></script>
+  <script src="./js/api.js"></script>
+</body>
+</html>

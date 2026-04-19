@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+
+  <link rel="icon" type="image/png" href="https://img.freepik.com/premium-photo/minimalistic-letter-l-logo-brand_1054941-10827.jpg">
+  <title>LCC | Limitless Creative Solutions - Web, Software & Digital Marketing Sri Lanka</title>
+  <meta name="description" content="Limitless Creative Solutions (LCC) - Premium web design, software development, digital marketing, and cloud storage services in Sri Lanka. Transform your brand today.">
+  <meta name="keywords" content="web design Sri Lanka, software development, digital marketing, cloud storage, LCC, Limitless Creative Solutions, Colombo">
+  <meta name="author" content="Limitless Creative Solutions">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Limitless Creative Solutions - Creative Agency Sri Lanka">
+  <meta property="og:description" content="Premium web design, software development & digital marketing agency in Sri Lanka.">
+  <meta property="og:image" content="https://img.freepik.com/premium-photo/minimalistic-letter-l-logo-brand_1054941-10827.jpg">
+  <meta property="og:type" content="website">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Limitless Creative Solutions">
+  <meta name="twitter:description" content="Creative agency in Sri Lanka - web, software, marketing & cloud.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-primary: #000000; /* Deeper black */
+      --bg-secondary-from: #0A0F2C;
+      --bg-secondary-to: #0F1E5A;
+      --accent: #3B82F6;
+      --glow: #2563EB;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --glass: rgba(0, 0, 0, 0.15); /* More subtle transparency */
+      --glass-border: rgba(59, 130, 246, 0.25);
+      --glass-blur: 20px;
+      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.37);
+      --shadow-neon: 0 0 20px rgba(59, 130, 246, 0.3);
+      --border-radius: 24px; /* Large radius */
+    }
+
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(59,130,246,0.08), transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(37,99,235,0.06), transparent 45%),
+        linear-gradient(135deg, var(--bg-primary) 0%, #0A0F2C 50%, #0F1E5A 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .logo-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #05070D 0%, #0F1E5A 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 1s ease;
+    }
+    .lcc-logo {
+      animation: pulseLogo 1.3s ease-in-out infinite;
+      box-shadow: 0 0 40px rgba(59,130,246,0.45);
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(37,99,235,0.65)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(37,99,235,0.85)); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(59,130,246,0.35), 0 0 30px rgba(37,99,235,0.2); }
+      50% { box-shadow: 0 0 20px rgba(59,130,246,0.65), 0 0 60px rgba(37,99,235,0.35); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    nav {
+      backdrop-filter: blur(var(--glass-blur));
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-soft), var(--shadow-neon);
+      margin: 1rem;
+      margin-top: 1rem;
+      margin-bottom: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-primary);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+    }
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 50%;
+      background: linear-gradient(90deg, var(--accent), var(--glow));
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 1px;
+      box-shadow: 0 0 8px var(--glow);
+    }
+    .nav-link:hover {
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+      transform: translateY(-1px);
+    }
+    .nav-link:hover:after {
+      width: 100%;
+      left: 0;
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .items-center {
+      display: flex;
+      align-items: center;
+    }
+
+    .fixed {
+        position: fixed;
+        margin-left: 1rem;
+    }
+
+    /* Hero */
+    .hero-bg {
+      position: relative;
+      background: 
+        radial-gradient(circle at 25% 25%, rgba(59,130,246,0.1), transparent 60%),
+        radial-gradient(circle at 75% 75%, rgba(37,99,235,0.08), transparent 55%),
+        linear-gradient(135deg, var(--bg-primary) 0%, #0A0F2C 70%, #0F1E5A 100%);
+      background-size: 200% 200%;
+      animation: gradientMove 25s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .hero-bg:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(59,130,246,0.05), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(37,99,235,0.04), transparent 45%);
+      pointer-events: none;
+      z-index: 1;
+    }
+ 
+    .hero-bg > div { 
+      position: relative; 
+      z-index: 2; 
+    }
+
+    /* Buttons */
+    button, .btn {
+      border-radius: var(--border-radius);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(var(--glass-blur));
+      color: var(--text-primary);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      padding: 0.75rem 2rem;
+      font-weight: 500;
+    }
+    button:hover, .btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft), var(--shadow-neon), 0 0 40px rgba(59,130,246,0.4);
+      transform: translateY(-2px) scale(1.02);
+    }
+    button:hover::before, .btn:hover::before {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    button::before, .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 40%, rgba(59,130,246,0.2), transparent 70%);
+      opacity: 0;
+      transition: all 0.5s ease;
+      border-radius: var(--border-radius);
+    }
+
+    /* Cards */
+    .service-card, .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur));
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before, .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .service-card:hover, .glass-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-soft), var(--shadow-neon), 0 20px 60px rgba(59,130,246,0.2);
+      border-color: rgba(59,130,246,0.4);
+    }
+    .service-card:hover::before, .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Floating and glows */
+    .glow-ring {
+      position: absolute;
+      border-radius: var(--border-radius);
+      box-shadow: 0 0 60px rgba(59,130,246,0.3), 0 0 120px rgba(37,99,235,0.2);
+      filter: blur(2px);
+      opacity: 0.6;
+      animation: float 8s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(59,130,246,0.1), transparent);
+      
+    }
+
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* 3D Lighting Effects */
+    .lighting-effect {
+      position: relative;
+    }
+    .lighting-effect::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background: conic-gradient(from 0deg, transparent, rgba(59,130,246,0.1), transparent);
+      border-radius: var(--border-radius);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .lighting-effect:hover::after {
+      opacity: 1;
+      animation: rotate 4s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Coming Soon Modal */
+    .coming-soon-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .coming-soon-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .coming-soon-modal {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(10, 15, 44, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 32px;
+      padding: 3rem 2.5rem;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(59, 130, 246, 0.2), 0 0 100px rgba(37, 99, 235, 0.1);
+      position: relative;
+      animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+    }
+
+    .coming-soon-overlay.active .coming-soon-modal {
+      animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .coming-soon-overlay:not(.active) .coming-soon-modal {
+      animation: modalSlideOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes modalSlideOut {
+      from {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+      }
+    }
+
+    .coming-soon-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .coming-soon-close:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.5);
+      transform: rotate(90deg);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .coming-soon-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .coming-soon-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .coming-soon-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .coming-soon-message {
+      font-size: 0.95rem;
+      color: rgba(59, 130, 246, 0.8);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .coming-soon-button {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.8));
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: var(--text-primary);
+      padding: 0.875rem 2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .coming-soon-button:hover {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 1), rgba(37, 99, 235, 1));
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .coming-soon-modal {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+      }
+
+      .coming-soon-title {
+        font-size: 1.5rem;
+      }
+
+      .coming-soon-icon {
+        font-size: 2.5rem;
+      }
+
+      .coming-soon-close {
+        width: 36px;
+        height: 36px;
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Scroll progress */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, rgba(59,130,246,1), rgba(37,99,235,0.4));
+      z-index: 50;
+      box-shadow: 0 0 20px rgba(37,99,235,0.75);
+      transition: width 0.1s linear;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      h1 {
+        font-size: 4rem !important;
+        line-height: 1.1 !important;
+      }
+      h2 {
+        font-size: 2.5rem !important;
+      }
+      p {
+        font-size: 1rem !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        margin: 0.5rem;
+        padding: 0.75rem;
+      }
+      .hero-bg {
+        padding: 1rem;
+        min-height: 85vh;
+      }
+      .service-card, .glass-card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: 2.8rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: -2px !important;
+      }
+      h2 {
+        font-size: 2rem !important;
+      }
+      h3 {
+        font-size: 1.5rem !important;
+      }
+      p {
+        font-size: 0.95rem !important;
+      }
+      button, .btn {
+        padding: 0.6rem 1.5rem !important;
+        font-size: 0.9rem !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        margin: 0.25rem;
+        padding: 0.5rem;
+      }
+      nav .max-w-7xl {
+        padding: 0.5rem;
+      }
+      .hero-bg {
+        padding: 0.75rem;
+        min-height: 80vh;
+      }
+      .service-card, .glass-card {
+        padding: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: -1px !important;
+      }
+      h2 {
+        font-size: 1.5rem !important;
+      }
+      h3 {
+        font-size: 1.25rem !important;
+      }
+      h4 {
+        font-size: 1rem !important;
+      }
+      p {
+        font-size: 0.875rem !important;
+        line-height: 1.5 !important;
+      }
+      button, .btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+      }
+      .inline-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        margin: 0.15rem;
+        padding: 0.4rem;
+      }
+      .hero-bg {
+        padding: 0.5rem;
+        min-height: 75vh;
+      }
+      .service-card, .glass-card {
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+      }
+      h1 {
+        font-size: 1.75rem !important;
+        line-height: 1.2 !important;
+        letter-spacing: -0.5px !important;
+      }
+      h2 {
+        font-size: 1.25rem !important;
+      }
+      h3 {
+        font-size: 1.1rem !important;
+      }
+      h4 {
+        font-size: 0.95rem !important;
+      }
+      p {
+        font-size: 0.8rem !important;
+        line-height: 1.4 !important;
+      }
+      button, .btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+      }
+      .flex {
+        flex-direction: column;
+      }
+      .grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 1.5rem !important;
+      }
+      h2 {
+        font-size: 1.1rem !important;
+      }
+      h3 {
+        font-size: 1rem !important;
+      }
+      p {
+        font-size: 0.75rem !important;
+      }
+      button, .btn {
+        padding: 0.35rem 0.6rem !important;
+        font-size: 0.7rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 bg-gradient-to-br from-[#05070D] to-[#0F1E5A] flex items-center justify-center z-[99999] transition-opacity duration-1000">
+    <div class="text-center">
+      <!-- LCC Logo -->
+      <div class="mx-auto w-28 h-28 bg-gradient-to-br from-[#0C090A] to-[#040720] rounded-3xl flex items-center justify-center shadow-2xl lcc-logo mb-6">
+        <span class="text-5xl font-bold text-[#FBFBF9] logo-font tracking-[-2px]">LCC</span>
+      </div>
+      <h2 class="text-3xl font-bold logo-font tracking-[-1px]">Limitless Creative Solutions</h2>
+      <p class="text-[#3B82F6] mt-2 text-sm tracking-[3px] font-medium">LOADING EXCELLENCE...</p>
+      <div class="w-48 h-1 bg-white/10 rounded-full mx-auto mt-8 overflow-hidden">
+        <div class="h-full w-0 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] animate-[loading_1.5s_infinite]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progress-bar"></div> 
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full backdrop-blur-lg border-b border-white/10 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center shadow-xl group-hover:rotate-12 transition">
+          <span class="text-2xl font-bold text-[#05070D] logo-font">LC</span>
+        </div>
+        <div>
+          <span class="text-2xl font-bold logo-font tracking-[-1px]">Limitless</span>
+          <span class="text-[#3B82F6] text-2xl font-bold logo-font tracking-[-1px]">Creative</span>
+        </div>
+      </a>
+
+      <!-- Menu -->
+      <div class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#mission" class="nav-link">MISSION</a>
+        <a href="#services" class="nav-link">SERVICES</a>
+        <!-- <a href="#clients" class="nav-link">CLIENTS</a> -->
+        <a href="#blog" class="nav-link">BLOG</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </div>
+
+      <!-- Auth & Contact -->
+      <div class="flex items-center gap-4">
+        <!--<button onclick="showLoginModal()" 
+                class="btn px-6 py-2.5 text-sm font-medium">
+          LOGIN
+        </button>
+        <button onclick="showRegisterModal()" 
+                class="bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-[#05070D] px-8 py-2.5 rounded-3xl font-semibold text-sm hover:scale-105 transition">
+          REGISTER
+        </button> -->
+        
+        <a href="tel:+94753472687" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2.5 rounded-3xl text-sm font-medium">
+          <i class="fa-solid fa-phone"></i>
+            +94 75 347 2687
+        </a>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden backdrop-blur-lg border-t border-white/10 px-8 py-6">
+      <div class="flex flex-col gap-6 text-lg font-medium">
+        <a href="#home" onclick="toggleMobileMenu()" class="nav-link">HOME</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="nav-link">ABOUT</a>
+        <a href="#mission" onclick="toggleMobileMenu()" class="nav-link">MISSION</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="nav-link">SERVICES</a>
+        <a href="#clients" onclick="toggleMobileMenu()" class="nav-link">CLIENTS</a>
+        <a href="#blog" onclick="toggleMobileMenu()" class="nav-link">BLOG</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg min-h-screen flex items-center pt-20 relative">
+    <div class="max-w-7xl mx-auto px-8 text-center">
+      <div data-aos="fade-up" class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl mb-8">
+          <div class="w-3 h-3 bg-[#2563EB] rounded-full animate-pulse"></div>
+          <span class="uppercase text-sm font-medium tracking-widest">Now rebranded as Limitless Creative Solutions</span>
+        </div>
+        
+        <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold logo-font leading-none tracking-[-3px] mb-8 lighting-effect">
+          CREATIVE<br>SOLUTIONS.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-[#2563EB]">NO LIMITS.</span>
+        </h1>
+        
+        <p class="text-2xl text-white/80 max-w-2xl mx-auto mb-12">
+          It Imparts Positive Feelings About The Brand
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-6">
+          <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" 
+                  class="bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-[#05070D] px-12 py-6 rounded-3xl text-xl font-semibold flex items-center gap-4 hover:scale-110 transition">
+            START A PROJECT
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          
+          <button onclick="playVideoDemo()" 
+                  class="btn border-2 border-white/40 px-10 py-6 text-xl font-medium flex items-center gap-4 transition">
+            <i class="fa-solid fa-play-circle text-3xl"></i>
+            Visit Our YouTube Channel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll prompt -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-sm tracking-widest text-white/50">SCROLL FOR MAGIC</span>
+      <i class="fa-solid fa-chevron-down text-4xl text-[#3B82F6]"></i>
+    </div>
+
+    <!-- Floating social bar -->
+     <div>
+    <div class="hidden xl:flex flex-col gap-5 fixed right-8 top-1/2 -translate-y-1/2 bg-white/5 backdrop-blur-xl p-4 rounded-3xl border border-white/10">
+      <i onclick="window.open('https://facebook.com','_blank')" class="fa-brands fa-facebook-f text-2xl hover:text-[#3B82F6] cursor-pointer transition"></i>
+      <i onclick="window.open('https://wa.me/94753472687')" class="fa-brands fa-whatsapp text-2xl hover:text-[#3B82F6] cursor-pointer transition"></i>
+      <i onclick="window.open('https://www.tiktok.com/@lcc_offitial?is_from_webapp=1&sender_device=pc')" class="fa-brands fa-tiktok text-2xl hover:text-[#3B82F6] cursor-pointer transition"></i>
+      <i onclick="window.open('https://linkedin.com','_blank')" class="fa-brands fa-linkedin text-2xl hover:text-[#3B82F6] cursor-pointer transition"></i>
+    </div> 
+      </div>
+
+    <!-- Floating glow elements -->
+    <div class="glow-ring w-32 h-32 top-20 left-20"></div>
+    <div class="glow-ring w-24 h-24 top-40 right-32"></div>
+    <div class="glow-ring w-40 h-40 bottom-32 left-16"></div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about" class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right">
+          <span class="text-[#3B82F6] font-medium tracking-widest">2026 • SRI LANKA</span>
+          <h2 class="text-5xl font-bold logo-font tracking-[-1px] mt-3 mb-8">We don’t just create.<br>We make brands <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-[#2563EB]">limitless</span>.</h2>
+          <p class="text-lg text-white/70 leading-relaxed">
+            Limitless Creative Solutions is a full-service creative agency that transforms ideas into unforgettable digital experiences. 
+            From concept to launch, we craft brands that people love and remember.
+          </p>
+          <div class="mt-12 grid grid-cols-3 gap-8">
+            <div class="text-center"><div class="text-4xl font-bold text-[#3B82F6]">38+</div><div class="text-sm mt-1">Projects Delivered</div></div>
+            <div class="text-center"><div class="text-4xl font-bold text-[#3B82F6]">4</div><div class="text-sm mt-1">Countries Reached</div></div>
+            <div class="text-center"><div class="text-4xl font-bold text-[#3B82F6]">94%</div><div class="text-sm mt-1">Client Retention</div></div>
+          </div>
+        </div>
+        <div data-aos="fade-left" class="relative">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" 
+               class="rounded-3xl shadow-2xl" alt="Team">
+          <div class="absolute -bottom-6 -left-6 bg-[#0a0a2e] rounded-3xl p-8 shadow-xl max-w-[220px]">
+            <p class="italic">"LCC turned our vision into a global movement in just 8 weeks."</p>
+            <div class="flex items-center gap-3 mt-6">
+              <div class="w-8 h-8 bg-white/10 rounded-2xl"></div>
+              <div>
+                <div class="font-semibold">CEO</div>
+                <div class="text-sm text-white/50">CEO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR MISSION -->
+  <section id="mission" class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16 text-center">
+      <h2 data-aos="fade-up" class="text-5xl font-bold logo-font tracking-[-1px] mb-4">Our Mission</h2>
+      <p data-aos="fade-up" class="text-2xl text-white/70 max-w-2xl mx-auto">To empower every brand with creative freedom that knows no boundaries.</p>
+      
+      <div class="grid md:grid-cols-3 gap-8 mt-16">
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card lighting-effect">
+          <i class="fa-solid fa-lightbulb text-6xl text-[#2563EB] mb-6"></i>
+          <h4 class="text-2xl font-semibold mb-4">Innovate Fearlessly</h4>
+          <p class="text-white/70">We challenge the ordinary and push creative boundaries every single day.</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200" class="glass-card lighting-effect">
+          <i class="fa-solid fa-globe text-6xl text-[#3B82F6] mb-6"></i>
+          <h4 class="text-2xl font-semibold mb-4">Think Global</h4>
+          <p class="text-white/70">Built in Sri Lanka, designed for the world. Your success has no geographic limits.</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="glass-card lighting-effect">
+          <i class="fa-solid fa-heart text-6xl text-[#2563EB] mb-6"></i>
+          <h4 class="text-2xl font-semibold mb-4">Create with Friendship</h4>
+          <p class="text-white/70">Every pixel, every word, every interaction is made with passion and purpose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <div class="text-center mb-16">
+        <span class="px-6 py-2 bg-white/10 rounded-3xl text-sm font-medium">WHAT WE OFFER</span>
+        <h2 class="text-5xl font-bold logo-font tracking-[-1px] mt-4">Limitless Services</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div data-aos="fade-up" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">💻</div>
+          <h3 class="text-3xl font-semibold mb-3">Software Development</h3>
+          <p class="text-white/70">We build high-quality, scalable software solutions tailored to your business needs, ensuring performance, security, and future growth.</p>
+          <a href="./frontend/pages/software.html">
+            <button class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2">Explore →</button>
+          </a>
+        </div>
+        
+        <!-- Service 2 -->
+        <div data-aos="fade-up" data-aos-delay="100" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">🌐</div>
+          <h3 class="text-3xl font-semibold mb-3">Web &amp; Digital Experiences</h3>
+          <p class="text-white/70">Lightning-fast websites, e-commerce stores, and immersive web apps.</p>
+          <a href="./frontend/pages/web-design.html">
+            <button class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2">Explore →</button>
+          </a>
+        </div>
+        
+        <!-- Service 3 -->
+        <div data-aos="fade-up" data-aos-delay="200" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">📱</div>
+          <h3 class="text-3xl font-semibold mb-3">Mobile &amp; App Development</h3>
+          <p class="text-white/70">Native iOS &amp; Android apps that users actually love using.</p>
+          <a href="./frontend/pages/mobile.html">
+            <button class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2">Explore →</button>
+          </a>
+        </div>
+        
+        <!-- Service 4 -->
+        <div data-aos="fade-up" data-aos-delay="300" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">🚀</div>
+          <h3 class="text-3xl font-semibold mb-3">Digital Marketing &amp; Growth</h3>
+          <p class="text-white/70">SEO, social media, paid ads, and campaigns that actually convert.</p>
+          <a href="./frontend/pages/marketing.html">
+          <button class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2">Explore →</button>
+          </a>
+        </div>
+        
+        <!-- Service 5 -->
+        <div data-aos="fade-up" data-aos-delay="400" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">☁️</div>
+          <h3 class="text-3xl font-semibold mb-3">Cloud Storage</h3>
+          <p class="text-white/70">Easily store and access your files anytime, anywhere with our secure and user-friendly cloud services.</p>
+          <a href="./frontend/pages/cloud.html">
+          <button class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2">Explore →</button>
+          </a>
+        </div>
+        
+        <!-- Service 6 -->
+        <div data-aos="fade-up" data-aos-delay="500" class="service-card lighting-effect">
+          <div class="w-14 h-14 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center text-3xl mb-8">🧠</div>
+          <h3 class="text-3xl font-semibold mb-3">AI-Powered Creativity</h3>
+          <p class="text-white/70">Smart tools, generative design, and future-ready creative intelligence.</p>
+          <button onclick="showComingSoonModal(event)" class="mt-8 text-[#3B82F6] font-medium flex items-center gap-2 bg-none border-none cursor-pointer p-0">Explore →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" class="py-24 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <p class="text-center text-white/50 mb-8">TRUSTED BY THE BEST</p>
+      <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-12 opacity-75">
+        <div data-aos="zoom-in" class="text-4xl font-bold">Google</div>
+        <div data-aos="zoom-in" data-aos-delay="100" class="text-4xl font-bold">Meta</div>
+        <div data-aos="zoom-in" data-aos-delay="200" class="text-4xl font-bold">Spotify</div>
+        <div data-aos="zoom-in" data-aos-delay="300" class="text-4xl font-bold">Stripe</div>
+        <div data-aos="zoom-in" data-aos-delay="400" class="text-4xl font-bold">Notion</div>
+        <div data-aos="zoom-in" data-aos-delay="500" class="text-4xl font-bold">Airbnb</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (Modern Comments) -->
+  <section class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <h2 class="text-5xl font-bold logo-font text-center mb-16">What Our Clients Say</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div data-aos="fade-up" class="glass-card lighting-effect">
+          <p class="text-lg italic">"Working with LCC was the best decision we made in 2025. They completely reimagined our brand and doubled our conversions in 3 months."</p>
+          <div class="flex items-center mt-10">
+            <div class="flex-1">
+              <div class="font-semibold">Michael Torres</div>
+              <div class="text-[#3B82F6] text-sm">Founder, Velocity Labs</div>
+            </div>
+            <div class="text-5xl text-white/10">“</div>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="150" class="glass-card lighting-effect">
+          <p class="text-lg italic">"The level of creativity and professionalism is unmatched. LCC didn’t just deliver a website — they delivered an experience."</p>
+          <div class="flex items-center mt-10">
+            <div class="flex-1">
+              <div class="font-semibold">Priya Sharma</div>
+              <div class="text-[#3B82F6] text-sm">CMO, Saffron Finance</div>
+            </div>
+            <div class="text-5xl text-white/10">“</div>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="glass-card lighting-effect">
+          <p class="text-lg italic">"From the first call to final launch, every step felt magical. They truly understand what 'limitless' means."</p>
+          <div class="flex items-center mt-10">
+            <div class="flex-1">
+              <div class="font-semibold">James Okoro</div>
+              <div class="text-[#3B82F6] text-sm">CEO, AfriTech</div>
+            </div>
+            <div class="text-5xl text-white/10">“</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <span class="text-[#3B82F6] uppercase text-sm font-medium">Latest Insights</span>
+          <h2 class="text-5xl font-bold logo-font">Our Blog</h2>
+        </div>
+        <a href="#blog" class="flex items-center gap-2 text-[#3B82F6] font-medium">View all articles →</a>
+      </div>
+      
+      <div class="max-w-4xl mx-auto">
+        <div id="blog-carousel" class="relative rounded-3xl overflow-hidden shadow-2xl bg-black/40 border border-white/10">
+          <img id="blog-image" src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" alt="Blog Image" class="w-full h-80 object-cover transition duration-700" />
+          <div class="p-10">
+            <span id="blog-tag" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3B82F6]/20 text-[#3B82F6] text-xs font-semibold">Latest Insights</span>
+            <h3 id="blog-title" class="text-4xl font-bold mt-6">How AI is changing creative direction in 2026</h3>
+            <p id="blog-meta" class="mt-3 text-sm text-white/70">March 22, 2026 • 8 min read</p>
+            <p id="blog-desc" class="mt-5 text-white/80 text-lg">Discover the new AI trends reshaping UX, branding, and campaigns for fast-paced creative teams in 2026.</p>
+            <a id="blog-link" href="#" class="mt-8 inline-flex items-center gap-2 text-[#3B82F6] font-semibold hover:underline">Read full article <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div id="blog-dots" class="flex justify-center gap-3 mt-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-32 bg-transparent">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div data-aos="fade-right">
+          <h2 class="text-5xl font-bold logo-font tracking-[-1px]">Let's create something<br>limitless together</h2>
+          <p class="mt-6 text-xl text-white/70">Ready to take your brand to the next level? Drop us a message.</p>
+          
+          <form class="mt-12 space-y-8" onsubmit="handleContact(event)" id="contactForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input type="text" name="name" placeholder="Your name" required
+                class="w-full bg-white/10 border border-white/30 focus:border-[#3B82F6] rounded-3xl px-8 py-5 outline-none transition text-white placeholder-white/40" style="background:rgba(255,255,255,0.08);" />
+              <input type="email" name="email" placeholder="Business email" required
+                class="w-full bg-white/10 border border-white/30 focus:border-[#3B82F6] rounded-3xl px-8 py-5 outline-none transition text-white placeholder-white/40" style="background:rgba(255,255,255,0.08);" />
+            </div>
+            <textarea name="message" placeholder="Tell us about your project..." rows="5" required
+              class="w-full bg-white/10 border border-white/30 focus:border-[#3B82F6] rounded-3xl px-8 py-5 outline-none transition text-white placeholder-white/40" style="background:rgba(255,255,255,0.08);"></textarea>
+            <button type="submit" id="submitBtn"
+              class="w-full bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-white py-6 rounded-3xl text-xl font-semibold hover:scale-105 transition">
+              SEND MESSAGE
+            </button>
+          </form>
+        </div>
+        
+        <div data-aos="fade-left" class="bg-white/5 backdrop-blur-3xl rounded-3xl p-10 h-fit border border-white/10">
+          <div class="flex items-center gap-4 mb-8">
+            <i class="fa-solid fa-envelope text-4xl text-[#3B82F6]"></i>
+            <div>
+              <div class="text-sm text-white/50">EMAIL US</div>
+              <a href="mailto:lcc.official.club@gmail.com" class="text-xl font-medium hover:text-[#3B82F6] transition">lcc.official.club@gmail.com</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 mb-8">
+            <i class="fa-solid fa-phone text-4xl text-[#3B82F6]"></i>
+            <div>
+              <div class="text-sm text-white/50">CALL US</div>
+              <a href="tel:+94753472687" class="text-xl font-medium hover:text-[#3B82F6] transition">+94 75 347 2687</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 mb-8">
+            <i class="fa-brands fa-whatsapp text-4xl text-[#3B82F6]"></i>
+            <div>
+              <div class="text-sm text-white/50">WHATSAPP</div>
+              <a href="https://wa.me/94753472687" target="_blank" class="text-xl font-medium hover:text-[#3B82F6] transition">Chat Now →</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="fa-solid fa-location-dot text-4xl text-[#3B82F6]"></i>
+            <div>
+              <div class="text-sm text-white/50">FIND US</div>
+              <p class="text-xl font-medium">Colombo, Sri Lanka</p>
+            </div>
+          </div>
+          
+          <div class="mt-10 pt-8 border-t border-white/10">
+            <a href="https://wa.me/94753472687?text=Hi%20LCC!%20I%27d%20like%20to%20discuss%20a%20project." target="_blank"
+               class="flex items-center justify-center gap-3 bg-green-500/20 border border-green-500/40 hover:bg-green-500/30 text-green-400 rounded-3xl px-8 py-5 font-semibold transition">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+              Quick WhatsApp Message
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/50 backdrop-blur-sm py-16 border-t border-white/10 mt-16">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+      <div class="grid md:grid-cols-5 gap-10">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center">
+              <span class="text-3xl font-bold text-[#05070D] logo-font">LC</span>
+            </div>
+            <span class="text-3xl font-bold logo-font">Limitless Creative Solutions</span>
+          </div>
+          <p class="text-white/50 text-sm">Creative without limits.<br>Made with ❤️ in Colombo, Sri Lanka.</p>
+        </div>
+        
+        <div>
+          <p class="uppercase text-xs font-medium mb-6 text-white/50">Company</p>
+          <ul class="space-y-4 text-sm">
+            <li><a href="#about" class="hover:text-[#3B82F6]">About Us</a></li>
+            <li><a href="#mission" class="hover:text-[#3B82F6]">Our Mission</a></li>
+            <li><a href="#" class="hover:text-[#3B82F6]">Careers</a></li>
+            <li><a href="#" class="hover:text-[#3B82F6]">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <p class="uppercase text-xs font-medium mb-6 text-white/50">Services</p>
+          <ul class="space-y-4 text-sm">
+            <li><a href="#services" class="hover:text-[#3B82F6]">Brand Design</a></li>
+            <li><a href="#services" class="hover:text-[#3B82F6]">Web Development</a></li>
+            <li><a href="#services" class="hover:text-[#3B82F6]">Digital Marketing</a></li>
+            <li><a href="#services" class="hover:text-[#3B82F6]">AI Creativity</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <p class="uppercase text-xs font-medium mb-6 text-white/50">Resources</p>
+          <ul class="space-y-4 text-sm">
+            <li><a href="#" class="hover:text-[#3B82F6]">Blog</a></li>
+            <li><a href="#" class="hover:text-[#3B82F6]">Case Studies</a></li>
+            <li><a href="#" class="hover:text-[#3B82F6]">Free Templates</a></li>
+            <li><a href="#" class="hover:text-[#3B82F6]">Newsletter</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <p class="uppercase text-xs font-medium mb-6 text-white/50">Follow the journey</p>
+          <div class="flex gap-4 text-2xl">
+            <a href="https://facebook.com" target="_blank" class="fa-brands fa-facebook-f hover:text-[#3B82F6] cursor-pointer transition"></a>
+            <a href="https://wa.me/94753472687" target="_blank" class="fa-brands fa-whatsapp hover:text-[#3B82F6] cursor-pointer transition"></a>
+            <a href="https://www.tiktok.com/@lcc_offitial?is_from_webapp=1&sender_device=pc" target="_blank" class="fa-brands fa-tiktok hover:text-[#3B82F6] cursor-pointer transition"></a>
+            <a href="https://linkedin.com" target="_blank" class="fa-brands fa-linkedin hover:text-[#3B82F6] cursor-pointer transition"></a>
+            <a href="https://youtube.com/@limitlesscreativeclub?si=51Fdi9wMHlIVkPnK" target="_blank" class="fa-brands fa-youtube hover:text-[#3B82F6] cursor-pointer transition"></a>
+          </div>
+          <div class="mt-12 text-xs text-white/30">
+            © 2026 Limitless Creative Solutions (Pvt) Ltd.<br>
+            All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div onclick="if(event.target.id === 'login-modal') hideLoginModal()" id="login-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-lg z-[9999] flex items-center justify-center">
+    <div onclick="event.stopImmediatePropagation()" class="bg-[#0a0a2e] rounded-3xl max-w-md w-full mx-4 p-10">
+      <h2 class="text-4xl font-bold logo-font text-center mb-2">Welcome back</h2>
+      <p class="text-center text-white/60 mb-10">Sign in to continue your creative journey</p>
+      
+      <input id="login-email" type="email" placeholder="Email address" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-5 mb-4">
+      <input id="login-password" type="password" placeholder="Password" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-5 mb-8">
+      
+      <button onclick="fakeLogin()" class="w-full bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-[#05070D] py-6 rounded-3xl text-xl font-semibold">LOG IN</button>
+      
+      <p onclick="hideLoginModal(); showRegisterModal()" class="text-center text-sm mt-8 cursor-pointer hover:text-[#3B82F6]">Don’t have an account? Register now →</p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div onclick="if(event.target.id === 'register-modal') hideRegisterModal()" id="register-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-lg z-[9999] flex items-center justify-center">
+    <div onclick="event.stopImmediatePropagation()" class="bg-[#0a0a2e] rounded-3xl max-w-md w-full mx-4 p-10">
+      <h2 class="text-4xl font-bold logo-font text-center mb-2">Join the movement</h2>
+      <p class="text-center text-white/60 mb-10">Create your free account today</p>
+      
+      <input type="text" placeholder="Full name" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-5 mb-4">
+      <input id="reg-email" type="email" placeholder="Business email" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-5 mb-4">
+      <input id="reg-password" type="password" placeholder="Create password" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-5 mb-8">
+      
+      <button onclick="fakeRegister()" class="w-full bg-gradient-to-r from-[#3B82F6] to-[#2563EB] text-[#05070D] py-6 rounded-3xl text-xl font-semibold">CREATE ACCOUNT</button>
+      
+      <p onclick="hideRegisterModal(); showLoginModal()" class="text-center text-sm mt-8 cursor-pointer hover:text-[#3B82F6]">Already have an account? Log in →</p>
+    </div>
+  </div>
+
+  <!-- Coming Soon Modal -->
+  <div id="comingSoonOverlay" class="coming-soon-overlay">
+    <div class="coming-soon-modal">
+      <button onclick="closeComingSoonModal()" class="coming-soon-close" title="Close">
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <div class="coming-soon-icon">🚧</div>
+      <h2 class="coming-soon-title">Coming Soon</h2>
+      <p class="coming-soon-subtitle">This feature is under development</p>
+      <div class="coming-soon-message">
+        We're working hard to bring this amazing feature to you. Stay tuned for updates!
+      </div>
+      <button onclick="closeComingSoonModal()" class="coming-soon-button">
+        Got it, thanks!
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="./frontend/js/api-client.js"></script>
+  <script src="./frontend/js/lcc-utils.js"></script>
+  <script>
+    // Tailwind script already loaded via CDN
+
+    // Initialize AOS animations
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Load dynamic content
+    async function loadDynamicContent() {
+      try {
+        // Load services
+        const servicesResponse = await lccAPI.getServices();
+        if (servicesResponse.success && servicesResponse.data) {
+          updateServicesSection(servicesResponse.data.slice(0, 6));
+        }
+
+        // Load reviews
+        const reviewsResponse = await lccAPI.getReviews();
+        if (reviewsResponse.success && reviewsResponse.data) {
+          updateReviewsSection(reviewsResponse.data.slice(0, 3));
+        }
+
+        // Load offers
+        const offersResponse = await lccAPI.getOffers();
+        if (offersResponse.success && offersResponse.data) {
+          updateOffersSection(offersResponse.data);
+        }
+      } catch (error) {
+        console.error('Error loading dynamic content:', error);
+      }
+    }
+
+    function updateServicesSection(services) {
+      if (!services || services.length === 0) return;
+      
+      // Update service cards with dynamic data
+      const serviceCards = document.querySelectorAll('#services .service-card');
+      services.forEach((service, index) => {
+        if (serviceCards[index]) {
+          const card = serviceCards[index];
+          const iconDiv = card.querySelector('.w-14');
+          const titleH3 = card.querySelector('h3');
+          const descP = card.querySelector('p');
+          
+          if (iconDiv) iconDiv.textContent = service.icon || '💻';
+          if (titleH3) titleH3.textContent = service.title;
+          if (descP) descP.textContent = service.description;
+        }
+      });
+    }
+
+    function updateReviewsSection(reviews) {
+      if (!reviews || reviews.length === 0) return;
+      
+      // Update testimonial cards with dynamic data
+      const reviewCards = document.querySelectorAll('.glass-card.lighting-effect');
+      reviews.forEach((review, index) => {
+        if (reviewCards[index]) {
+          const card = reviewCards[index];
+          const commentP = card.querySelector('p.italic');
+          const nameDiv = card.querySelector('.font-semibold');
+          const companyDiv = card.querySelector('.text-\\[\\#3B82F6\\]');
+          
+          if (commentP) commentP.textContent = `"${review.comment}"`;
+          if (nameDiv) nameDiv.textContent = review.name;
+          if (companyDiv && review.company) companyDiv.textContent = review.company;
+        }
+      });
+    }
+
+    function updateOffersSection(offers) {
+      if (!offers || offers.length === 0) return;
+      
+      // You can add a special offers banner or section here
+      console.log('Active offers:', offers);
+    }
+
+    // Load content when page loads
+    document.addEventListener('DOMContentLoaded', loadDynamicContent);
+
+    // Reload content every 30 seconds for live updates
+    setInterval(loadDynamicContent, 30000);
+
+    // Preloader
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 1000);
+      }, 1800); // 1.8 seconds of beautiful loading
+    });
+
+    // Progress bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.add('hidden');
+      });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobile-menu');
+      const menuBtn = document.querySelector('button[onclick="toggleMobileMenu()"]');
+      if (menu && menuBtn && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // Modals
+    function showLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('flex');
+    }
+    function hideLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('login-modal').classList.remove('flex');
+    }
+    function showRegisterModal() {
+      document.getElementById('register-modal').classList.remove('hidden');
+      document.getElementById('register-modal').classList.add('flex');
+    }
+    function hideRegisterModal() {
+      document.getElementById('register-modal').classList.add('hidden');
+      document.getElementById('register-modal').classList.remove('flex');
+    }
+
+    // Fake login / register
+    function fakeLogin() {
+      const email = document.getElementById('login-email').value || 'demo@lcc.lk';
+      alert(`🎉 Welcome back, ${email.split('@')[0]}!\n\nYour dashboard is ready. (Demo mode)`);
+      hideLoginModal();
+    }
+    function fakeRegister() {
+      const email = document.getElementById('reg-email').value || 'new@lcc.lk';
+      alert(`🚀 Account created successfully for ${email}!\n\nYou are now part of the Limitless family.`);
+      hideRegisterModal();
+    }
+
+    // Contact form
+    async function handleContact(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      
+      // Get form data
+      const formData = new FormData(form);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        message: formData.get('message')
+      };
+
+      // Validation
+      if (!data.name || !data.email || !data.message) {
+        LCC.Toast.error('Please fill in all fields');
+        return;
+      }
+
+      if (!LCC.Validation.email(data.email)) {
+        LCC.Toast.error('Please enter a valid email address');
+        return;
+      }
+
+      // Show loading state
+      LCC.Utils.setLoading(submitBtn, true);
+
+      try {
+        const response = await LCC.api.contact(data);
+        
+        if (response.success) {
+          LCC.Toast.success(response.message);
+          form.reset();
+        } else {
+          LCC.Toast.error(response.message || 'Failed to send message');
+        }
+      } catch (error) {
+        console.error('Contact error:', error);
+        LCC.Toast.error('❌ Failed to send message. Please try again or contact us directly.');
+      } finally {
+        LCC.Utils.setLoading(submitBtn, false);
+      }
+    }
+
+    // Demo video
+    function playVideoDemo() {
+      alert("🎬 Go To Our YouTube Channel ...\n\n(Our Projects Showcase)");
+      window.open("https://youtube.com/@limitlesscreativeclub?si=51Fdi9wMHlIVkPnK", "_blank");
+    }
+
+    // Blog carousel data
+    const blogItems = [
+      {
+        title: 'How AI is changing creative direction in 2026',
+        date: 'March 22, 2026',
+        duration: '8 min read',
+        description: 'Discover the new AI trends reshaping UX, branding, and campaigns for fast-paced creative teams in 2026.',
+        image: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80',
+        link: '#'
+      },
+      {
+        title: 'Why your brand needs a motion identity in 2026',
+        date: 'March 18, 2026',
+        duration: '6 min read',
+        description: 'Learn why motion design should be at the core of your branding strategy to boost engagement and memorability.',
+        image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80',
+        link: '#'
+      },
+      {
+        title: 'The future of Colombo’s creative tech scene',
+        date: 'March 10, 2026',
+        duration: '12 min read',
+        description: 'A local perspective on exploding innovation in Sri Lanka, with practical takeaways for startups and agencies.',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80',
+        link: '#'
+      }
+    ];
+
+    let currentBlogIndex = 0;
+    const updateBlogSlide = (index) => {
+      const item = blogItems[index];
+      document.getElementById('blog-image').src = item.image;
+      document.getElementById('blog-title').textContent = item.title;
+      document.getElementById('blog-meta').textContent = `${item.date} • ${item.duration}`;
+      document.getElementById('blog-desc').textContent = item.description;
+      document.getElementById('blog-link').href = item.link;
+
+      const dots = document.querySelectorAll('#blog-dots button');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-[#3B82F6]', i === index);
+        dot.classList.toggle('bg-white/30', i !== index);
+      });
+    };
+
+    const initBlogCarousel = () => {
+      const dotsContainer = document.getElementById('blog-dots');
+      blogItems.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'w-3 h-3 rounded-full bg-white/30 hover:bg-[#3B82F6] transition';
+        dot.addEventListener('click', () => {
+          currentBlogIndex = index;
+          updateBlogSlide(index);
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      updateBlogSlide(0);
+
+      // rotate every 8 seconds
+      setInterval(() => {
+        currentBlogIndex = (currentBlogIndex + 1) % blogItems.length;
+        updateBlogSlide(currentBlogIndex);
+      }, 8000);
+    };
+
+    initBlogCarousel();
+
+    // Coming Soon Modal Functions
+    function showComingSoonModal(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const overlay = document.getElementById('comingSoonOverlay');
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeComingSoonModal() {
+      const overlay = document.getElementById('comingSoonOverlay');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('DOMContentLoaded', function() {
+      const overlay = document.getElementById('comingSoonOverlay');
+      overlay.addEventListener('click', function(event) {
+        if (event.target === overlay) {
+          closeComingSoonModal();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          closeComingSoonModal();
+        }
+      });
+    });
+
+    console.log('%c✅ Limitless Creative Solutions full website loaded with animations, preloader, login/register, and everything you asked for!', 'background:#00d4ff;color:#0a0a2e;font-size:18px;font-weight:bold;padding:2px 8px;border-radius:4px');
+
+    // Smooth Page Load Handler
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        setTimeout(() => {
+          preloader.style.opacity = '0';
+          preloader.style.pointerEvents = 'none';
+          preloader.style.visibility = 'hidden';
+        }, 1500);
+      }
+    });
+
+    // Fallback: Hide preloader after 3 seconds
+    setTimeout(() => {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        preloader.style.visibility = 'hidden';
+      }
+    }, 3000);
+
+    // Initialize AOS animations
+    if (typeof AOS !== 'undefined') {
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+      });
+    }
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Progress bar on scroll
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      const progressBar = document.querySelector('.progress-bar');
+      if (progressBar) {
+        progressBar.style.width = scrollPercent + '%';
+      }
+    });
+  </script>
+</body>
+</html>

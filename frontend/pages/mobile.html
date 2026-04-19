@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobile App Development - LCC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root { --accent: #3B82F6; }
+    html, body { min-height: 100vh; margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; background: linear-gradient(135deg, #000000 0%, #0A0F2C 50%, #0F1E5A 100%); background-attachment: fixed; overflow-x: hidden; }
+    .logo-font { font-family: 'Space Grotesk', sans-serif; }
+    nav { backdrop-filter: blur(20px); background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 24px; margin: 1rem; }
+    .nav-link { color: #FFFFFF; transition: all 0.4s; padding: 0.5rem 1rem; border-radius: 12px; }
+    .nav-link:hover { color: var(--accent); background: rgba(59, 130, 246, 0.1); }
+    .hero-bg { min-height: 100vh; display: flex; align-items: center; padding: 2rem; }
+    .glass-card { background: rgba(0, 0, 0, 0.15); backdrop-filter: blur(20px); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 24px; padding: 2rem; transition: all 0.5s; }
+    .glass-card:hover { transform: translateY(-8px); }
+    button { background: linear-gradient(135deg, #3B82F6, #2563EB); color: white; padding: 0.75rem 2rem; border-radius: 24px; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    button:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+<nav class="fixed top-0 w-full backdrop-blur-lg border-b border-white/10 z-50">
+  <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+    <a href="../../home-page.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center">
+        <span class="text-2xl font-bold text-[#05070D] logo-font">LC</span>
+      </div>
+      <span class="text-2xl font-bold logo-font">Limitless Creative</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+      <a href="../../home-page.html" class="nav-link">HOME</a>
+      <a href="./software.html" class="nav-link">SOFTWARE</a>
+      <a href="./web-design.html" class="nav-link">WEB DESIGN</a>
+      <a href="./mobile.html" class="nav-link">MOBILE</a>
+      <a href="./marketing.html" class="nav-link">MARKETING</a>
+      <a href="./cloud.html" class="nav-link">CLOUD</a>
+    </div>
+    <a href="https://wa.me/94753472687" target="_blank" class="hidden md:flex items-center gap-2 bg-green-500/20 hover:bg-green-500/30 border border-green-500/40 text-green-400 px-5 py-2.5 rounded-3xl text-sm font-medium">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+</nav>
+
+<section class="hero-bg min-h-screen flex items-center pt-20">
+  <div class="max-w-7xl mx-auto px-8 text-center">
+    <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold logo-font leading-none tracking-[-3px] mb-8">
+      MOBILE APP<br>DEVELOPMENT<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3B82F6] to-[#2563EB]">MASTERY</span>
+    </h1>
+    <p class="text-2xl text-white/80 max-w-2xl mx-auto mb-12">
+      Native iOS & Android apps that users love
+    </p>
+    <div class="flex flex-wrap justify-center gap-6">
+      <a href="https://wa.me/94753472687?text=Hi%20LCC!%20I%27m%20interested%20in%20mobile%20app%20development." target="_blank"
+         class="px-12 py-6 rounded-3xl text-xl font-semibold flex items-center gap-4 hover:scale-110 transition" style="background:linear-gradient(135deg,#3B82F6,#2563EB);color:#050d1f;">
+        GET STARTED <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="https://wa.me/94753472687" target="_blank"
+         class="bg-transparent border-2 border-white/40 px-10 py-6 text-xl font-medium flex items-center gap-4 transition rounded-3xl hover:border-[#3B82F6] hover:text-[#3B82F6]">
+        <i class="fas fa-comments"></i> CHAT WITH US
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-32 bg-transparent">
+  <div class="max-w-7xl mx-auto px-8">
+    <h2 class="text-5xl font-bold logo-font text-center mb-16">Mobile Services</h2>
+    <div id="services-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Services will be loaded dynamically -->
+      <div class="glass-card text-center">
+        <div class="animate-pulse">
+          <div class="h-12 w-12 bg-white/10 rounded-full mx-auto mb-4"></div>
+          <div class="h-6 bg-white/10 rounded mb-3"></div>
+          <div class="h-4 bg-white/10 rounded"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="py-32 bg-transparent">
+  <div class="max-w-7xl mx-auto px-8">
+    <h2 class="text-5xl font-bold logo-font text-center mb-16">Mobile App Projects</h2>
+    <div id="projects-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Projects will be loaded dynamically -->
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black/50 backdrop-blur-sm py-16 border-t border-white/10 mt-16">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="grid md:grid-cols-4 gap-10">
+      <div>
+        <h3 class="font-bold mb-4">Limitless Creative Club</h3>
+        <p class="text-white/50 text-sm">Creative without limits. Made with ❤️ in Colombo, Sri Lanka.</p>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Services</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/frontend/pages/software.html" class="hover:text-[#3B82F6]">Software</a></li>
+          <li><a href="/frontend/pages/web-design.html" class="hover:text-[#3B82F6]">Web Design</a></li>
+          <li><a href="/frontend/pages/mobile.html" class="hover:text-[#3B82F6]">Mobile</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Company</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../../home-page.html" class="hover:text-[#3B82F6]">Home</a></li>
+          <li><a href="../../admin/login.html" class="hover:text-[#3B82F6]">Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="uppercase text-xs font-medium mb-6 text-white/50">Contact</p>
+        <p class="text-sm">lcc.official.club@gmail.com</p>
+        <p class="text-sm">+94 75 347 2687</p>
+      </div>
+    </div>
+    <div class="mt-12 text-xs text-white/30 border-t border-white/10 pt-8">
+      © 2026 Limitless Creative Solutions. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/94753472687" target="_blank"
+   class="fixed bottom-8 right-8 w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition z-50">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script src="../js/api-client.js"></script>
+<script src="../js/lcc-utils.js"></script>
+<script>
+  // Load dynamic content
+  async function loadPageContent() {
+    try {
+      // Load services
+      const servicesResponse = await lccAPI.getServices();
+      if (servicesResponse.success && servicesResponse.data) {
+        const mobileServices = servicesResponse.data.filter(s => s.category === 'mobile');
+        displayServices(mobileServices);
+      }
+
+      // Load projects
+      const projectsResponse = await lccAPI.getProjects('mobile');
+      if (projectsResponse.success && projectsResponse.data) {
+        displayProjects(projectsResponse.data);
+      }
+    } catch (error) {
+      console.error('Error loading content:', error);
+    }
+  }
+
+  function displayServices(services) {
+    const container = document.getElementById('services-container');
+    if (!services || services.length === 0) {
+      container.innerHTML = '<p class="text-center text-white/50 col-span-full">No services available at the moment.</p>';
+      return;
+    }
+
+    container.innerHTML = services.map((service, index) => `
+      <div class="glass-card">
+        <div class="text-4xl mb-4">${service.icon || '📱'}</div>
+        <h3 class="text-2xl font-semibold mb-3">${service.title}</h3>
+        <p class="text-white/70">${service.description}</p>
+      </div>
+    `).join('');
+  }
+
+  function displayProjects(projects) {
+    const container = document.getElementById('projects-container');
+    if (!projects || projects.length === 0) {
+      container.innerHTML = '<p class="text-center text-white/50 col-span-full">No projects available at the moment.</p>';
+      return;
+    }
+
+    container.innerHTML = projects.map((project, index) => `
+      <div class="glass-card">
+        ${project.images && project.images[0] ? `
+          <img src="${project.images[0]}" alt="${project.title}" class="w-full h-48 object-cover rounded-lg mb-4">
+        ` : `
+          <div class="w-full h-48 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-lg mb-4 flex items-center justify-center text-4xl">
+            📱
+          </div>
+        `}
+        <h3 class="text-2xl font-semibold mb-3">${project.title}</h3>
+        <p class="text-white/70 mb-4">${project.description}</p>
+        ${project.technologies && project.technologies.length > 0 ? `
+          <div class="flex flex-wrap gap-2">
+            ${project.technologies.slice(0, 4).map(tech => `
+              <span class="px-3 py-1 bg-white/10 rounded-full text-xs">${tech}</span>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+  }
+
+  // Load content when page loads
+  document.addEventListener('DOMContentLoaded', loadPageContent);
+
+  // Reload content every 30 seconds for live updates
+  setInterval(loadPageContent, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="https://img.freepik.com/premium-photo/minimalistic-letter-l-logo-brand_1054941-10827.jpg">
+  <title>LCC Tools | Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-primary: #000000;
+      --accent: #3B82F6;
+      --glow: #2563EB;
+      --glass: rgba(0, 0, 0, 0.18);
+      --glass-border: rgba(59, 130, 246, 0.25);
+      --border-radius: 24px;
+    }
+
+    body {
+      background: linear-gradient(135deg, #000000 0%, #0A0F2C 50%, #0F1E5A 100%);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .logo-font { font-family: 'Space Grotesk', sans-serif; }
+
+    nav {
+      backdrop-filter: blur(20px);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(59,130,246,0.2);
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: var(--border-radius);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 0 40px rgba(59,130,246,0.4);
+      border-color: #3B82F6;
+    }
+
+    .tool-icon {
+      font-size: 3.5rem;
+      transition: all 0.4s;
+    }
+    .glass-card:hover .tool-icon {
+      transform: scale(1.15) rotate(8deg);
+      color: #60A5FA;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #3B82F6, #2563EB);
+      color: #05070D;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 30px rgba(59,130,246,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 bg-gradient-to-br from-black to-[#0F1E5A] flex items-center justify-center z-[99999] transition-opacity duration-1000">
+    <div class="text-center">
+      <div class="mx-auto w-32 h-32 bg-gradient-to-br from-[#0C090A] to-[#040720] rounded-3xl flex items-center justify-center shadow-2xl mb-6 animate-pulse">
+        <span class="text-6xl font-bold text-white logo-font tracking-[-3px]">LCC</span>
+      </div>
+      <h2 class="text-3xl font-bold logo-font tracking-tight">Creative Studio Tools</h2>
+      <p class="text-[#3B82F6] mt-2 tracking-widest">LOADING MAGIC...</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 mx-4 mt-4">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+      <a href="../../home-page.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 bg-gradient-to-br from-[#3B82F6] to-[#2563EB] rounded-2xl flex items-center justify-center shadow-xl group-hover:rotate-12 transition">
+          <span class="text-3xl font-bold text-black logo-font">LC</span>
+        </div>
+        <div>
+          <span class="text-2xl font-bold logo-font tracking-tight">Limitless</span>
+          <span class="text-[#3B82F6] text-2xl font-bold logo-font">Creative</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#tools" class="nav-link hover:text-[#3B82F6]">Tools</a>
+        <a href="#how" class="nav-link hover:text-[#3B82F6]">How it Works</a>
+        <a href="../../home-page.html#contact" class="nav-link hover:text-[#3B82F6]">Contact</a>
+      </div>
+
+      <a href="../../home-page.html" class="text-[#3B82F6] font-medium flex items-center gap-2">
+        ← Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen pt-32 flex items-center relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-8 text-center">
+      <div data-aos="fade-up">
+        <span class="px-6 py-2 bg-white/10 backdrop-blur-md rounded-3xl text-sm tracking-widest">LCC CREATIVE STUDIO 2026</span>
+        <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold logo-font tracking-[-4px] leading-none mt-8 mb-6">
+          ALL YOUR CREATIVE<br>TOOLS IN ONE PLACE
+        </h1>
+        <p class="text-2xl text-white/80 max-w-3xl mx-auto">
+          Create professional CVs • Edit photos & videos • Design documents — all with Limitless style
+        </p>
+      </div>
+
+      <div class="mt-16 flex flex-wrap justify-center gap-6">
+        <a href="#tools" class="btn-primary px-12 py-6 text-xl rounded-3xl flex items-center gap-3">
+          Start Creating Now <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating glow elements -->
+    <div class="absolute top-40 left-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-40 right-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+  </section>
+
+  <!-- TOOLS SECTION -->
+  <section id="tools" class="py-32">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-bold logo-font tracking-[-1px]">Powerful Creative Tools</h2>
+        <p class="text-white/70 mt-4 text-xl">Everything you need to create like a pro</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- CV Creator -->
+        <div class="glass-card p-8 text-center" data-aos="fade-up">
+          <div class="tool-icon mb-6 text-[#3B82F6]">📄</div>
+          <h3 class="text-3xl font-semibold mb-3">CV / Resume Builder</h3>
+          <p class="text-white/70 mb-8">Professional, modern CVs in minutes. ATS friendly templates.</p>
+          <button onclick="startCV()" 
+                  class="w-full btn-primary py-4 rounded-2xl text-lg">Create CV Now</button>
+        </div>
+
+        <!-- Photo Editor -->
+        <div class="glass-card p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="tool-icon mb-6 text-[#3B82F6]">🖼️</div>
+          <h3 class="text-3xl font-semibold mb-3">Photo Editor</h3>
+          <p class="text-white/70 mb-8">Advanced photo editing with filters, AI enhancements & more.</p>
+          <button onclick="alert('Photo Editor Coming Soon - We will add full editor soon!')" 
+                  class="w-full btn-primary py-4 rounded-2xl text-lg">Edit Photos</button>
+        </div>
+
+        <!-- Video Editor -->
+        <div class="glass-card p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="tool-icon mb-6 text-[#3B82F6]">🎬</div>
+          <h3 class="text-3xl font-semibold mb-3">Video Editor</h3>
+          <p class="text-white/70 mb-8">Trim, add effects, subtitles, music & export in HD.</p>
+          <button onclick="alert('Video Editor Coming Soon - Full version launching soon!')" 
+                  class="w-full btn-primary py-4 rounded-2xl text-lg">Edit Videos</button>
+        </div>
+
+        <!-- Document Designer -->
+        <div class="glass-card p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="tool-icon mb-6 text-[#3B82F6]">📝</div>
+          <h3 class="text-3xl font-semibold mb-3">Document Designer</h3>
+          <p class="text-white/70 mb-8">Create invoices, proposals, letters & presentations.</p>
+          <button onclick="alert('Document Designer Coming Soon')" 
+                  class="w-full btn-primary py-4 rounded-2xl text-lg">Create Document</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-32 bg-black/40">
+    <div class="max-w-7xl mx-auto px-8 text-center">
+      <h2 class="text-5xl font-bold logo-font mb-12">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div data-aos="fade-up">
+          <div class="text-6xl mb-6">1️⃣</div>
+          <h4 class="text-2xl font-semibold mb-3">Choose Tool</h4>
+          <p class="text-white/70">Pick CV, Photo, Video or Document</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100">
+          <div class="text-6xl mb-6">2️⃣</div>
+          <h4 class="text-2xl font-semibold mb-3">Upload / Start</h4>
+          <p class="text-white/70">Add your content or start from template</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <div class="text-6xl mb-6">3️⃣</div>
+          <h4 class="text-2xl font-semibold mb-3">Export & Share</h4>
+          <p class="text-white/70">Download in high quality instantly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / FINAL CTA -->
+  <footer class="py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-8 text-center">
+      <h2 class="text-4xl font-bold logo-font mb-6">Ready to create something amazing?</h2>
+      <p class="text-white/70 mb-10">Join thousands of Sri Lankans creating professional content with LCC Tools</p>
+      
+      <button onclick="alert('Thank you! Our full creative suite is launching soon. We will notify you via email.')"
+              class="btn-primary px-16 py-6 text-xl rounded-3xl">
+        Get Early Access
+      </button>
+
+      <p class="mt-16 text-white/50 text-sm">© 2026 Limitless Creative Solutions • Colombo, Sri Lanka</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Preloader
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      preloader.style.opacity = '0';
+      setTimeout(() => preloader.style.display = 'none', 800);
+    });
+
+    // CV Builder Starter Function
+    function startCV() {
+      const msg = encodeURIComponent('Hi LCC! I need a professional CV/Resume created. Please guide me on the process and pricing.');
+      window.open('https://wa.me/94753472687?text=' + msg, '_blank');
+    }
+  </script>
+</body>
+</html>
